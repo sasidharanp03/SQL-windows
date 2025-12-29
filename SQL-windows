@@ -1,0 +1,10 @@
+1.  windows function to display the price of groceries which has max price, min price.
+   select name,month,
+   max(price) over(partition by name) as Max_Price,
+   min(price) over(partition by name) as Min_Price
+   from groceries1;
+2. windows function to display how groceries price changes on monthly basis. The result column should have previous month and next month with price values in it.
+   select name,month,
+   LAG(price) over(partition by name order by month) as previous_month,
+   LEAD(price) over (partition by name order by month) as Next_month
+   from groceries1;
